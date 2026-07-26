@@ -1,0 +1,41 @@
+{
+  "name": "telegram-outreach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Telegram outreach automation - scrape group members, send personalised DMs, resume after crashes.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "setup": "npm install && npm run migrate && npm --prefix client install && npm --prefix client run build",
+    "migrate": "tsx src/db/migrate.cli.ts",
+    "login": "tsx src/telegram/login.cli.ts",
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.json && npm --prefix client run build",
+    "start": "node dist/index.js",
+    "client:watch": "npm --prefix client run watch",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "better-sqlite3": "^11.5.0",
+    "big-integer": "^1.6.52",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "input": "^1.0.1",
+    "pino": "^9.5.0",
+    "pino-pretty": "^13.0.0",
+    "telegram": "^2.26.6",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.11",
+    "@types/express": "^5.0.0",
+    "@types/node": "^22.9.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "vitest": "^2.1.5"
+  }
+}
